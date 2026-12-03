@@ -1,0 +1,8 @@
+test/**
+node_modules/**
+package-lock.json
+.gitignore
+*.vsix
+propuesta-furthurr-lateral.png
+propuesta-icono-lista-extensiones.png
+AUDITORIA-*.md

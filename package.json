@@ -1,0 +1,157 @@
+{
+  "name": "furthurr-mobile-launch",
+  "displayName": "Furthurr Mobile Launch",
+  "description": "Compila, instala y ejecuta aplicaciones Android e iOS desde Kiro y Visual Studio Code.",
+  "icon": "media/icon.png",
+  "version": "1.0.1",
+  "publisher": "local",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "extensionKind": [
+    "ui"
+  ],
+  "activationEvents": [
+    "onView:furthurrMobile.sidebar",
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node -e \"const{execFileSync}=require('child_process'),fs=require('fs'),path=require('path');const files=['extension.js',...fs.readdirSync('src').flatMap(d=>{const p=path.join('src',d),isDir=fs.statSync(p).isDirectory();return isDir?fs.readdirSync(p).map(f=>path.join(p,f)):[p]}).filter(f=>f.endsWith('.js'))];execFileSync(process.execPath,['--check',...files],{stdio:'inherit'});console.log('Sintaxis correcta en '+files.length+' archivos')\"",
+    "vscode:prepublish": "npm run check && npm test",
+    "package": "vsce package --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.7.1"
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "furthurrMobile",
+          "title": "Furthurr Mobile",
+          "icon": "media/furthurr.svg"
+        }
+      ]
+    },
+    "views": {
+      "furthurrMobile": [
+        {
+          "id": "furthurrMobile.sidebar",
+          "name": "Mobile Launch",
+          "type": "webview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "furthurrAndroid.selectEmulator",
+        "title": "Furthurr Android: Seleccionar emulador"
+      },
+      {
+        "command": "furthurrAndroid.launch",
+        "title": "Furthurr Android Launch"
+      },
+      {
+        "command": "furthurrIos.selectSimulator",
+        "title": "Furthurr iOS: Seleccionar simulador"
+      },
+      {
+        "command": "furthurrIos.selectScheme",
+        "title": "Furthurr iOS: Seleccionar scheme"
+      },
+      {
+        "command": "furthurrIos.launch",
+        "title": "Furthurr iOS Launch"
+      },
+      {
+        "command": "furthurrMobile.diagnose",
+        "title": "Furthurr: Diagnosticar entorno"
+      },
+      {
+        "command": "furthurrMobile.runAgain",
+        "title": "Furthurr: Ejecutar de nuevo"
+      },
+      {
+        "command": "furthurrMobile.showLogs",
+        "title": "Furthurr: Ver logs de la app"
+      },
+      {
+        "command": "furthurrMobile.stopLogs",
+        "title": "Furthurr: Detener logs de la app"
+      }
+    ],
+    "configuration": {
+      "title": "Furthurr Mobile Launch",
+      "properties": {
+        "furthurrAndroid.sdkPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Ruta absoluta del Android SDK; si se omite, se detecta localmente."
+        },
+        "furthurrAndroid.projectPath": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "Carpeta con gradlew, relativa al workspace o absoluta."
+        },
+        "furthurrAndroid.module": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "Módulo de aplicación, por ejemplo app o features:app. Por defecto: app."
+        },
+        "furthurrAndroid.variant": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "Sufijo de assemble, por ejemplo DemoDebug. Si se omite, se ofrece un selector."
+        },
+        "furthurrIos.projectPath": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "Ruta relativa del .xcworkspace o .xcodeproj."
+        },
+        "furthurrIos.scheme": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "Scheme compartido de Xcode."
+        },
+        "furthurrIos.configuration": {
+          "type": "string",
+          "default": "Debug",
+          "scope": "resource",
+          "description": "Configuración de compilación de Xcode."
+        },
+        "furthurrIos.derivedDataPath": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "Ruta opcional para DerivedData; se usa el almacenamiento de la extensión si se omite."
+        },
+        "furthurrIos.openSimulator": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "description": "Abrir Simulator al ejecutar la aplicación."
+        }
+      }
+    }
+  }
+}
